@@ -1,0 +1,152 @@
+
+PLAY [Instalar Docker y Docker Compose en VPS] *********************************
+
+TASK [Gathering Facts] *********************************************************
+jueves 30 octubre 2025  20:52:36 +0100 (0:00:00.003)       0:00:00.003 ******** 
+[1;35m[WARNING]: Platform linux on host fra is using the discovered Python[0m
+[1;35minterpreter at /usr/bin/python3.12, but future installation of another Python[0m
+[1;35minterpreter could change the meaning of that path. See[0m
+[1;35mhttps://docs.ansible.com/ansible-[0m
+[1;35mcore/2.17/reference_appendices/interpreter_discovery.html for more information.[0m
+[1;35m[WARNING]: Platform linux on host waw is using the discovered Python[0m
+[1;35minterpreter at /usr/bin/python3.12, but future installation of another Python[0m
+[1;35minterpreter could change the meaning of that path. See[0m
+[1;35mhttps://docs.ansible.com/ansible-[0m
+[1;35mcore/2.17/reference_appendices/interpreter_discovery.html for more information.[0m
+[1;35m[WARNING]: Platform linux on host ewr is using the discovered Python[0m
+[1;35minterpreter at /usr/bin/python3.12, but future installation of another Python[0m
+[1;35minterpreter could change the meaning of that path. See[0m
+[1;35mhttps://docs.ansible.com/ansible-[0m
+[1;35mcore/2.17/reference_appendices/interpreter_discovery.html for more information.[0m
+[1;35m[WARNING]: Platform linux on host bom is using the discovered Python[0m
+[1;35minterpreter at /usr/bin/python3.12, but future installation of another Python[0m
+[1;35minterpreter could change the meaning of that path. See[0m
+[1;35mhttps://docs.ansible.com/ansible-[0m
+[1;35mcore/2.17/reference_appendices/interpreter_discovery.html for more information.[0m
+[1;35m[WARNING]: Platform linux on host nrt is using the discovered Python[0m
+[1;35minterpreter at /usr/bin/python3.12, but future installation of another Python[0m
+[1;35minterpreter could change the meaning of that path. See[0m
+[1;35mhttps://docs.ansible.com/ansible-[0m
+[1;35mcore/2.17/reference_appendices/interpreter_discovery.html for more information.[0m
+[0;32mok: [fra][0m
+[0;32mok: [waw][0m
+[0;32mok: [ewr][0m
+[0;32mok: [bom][0m
+[0;32mok: [nrt][0m
+
+TASK [Asegurar dependencias del sistema] ***************************************
+jueves 30 octubre 2025  20:52:48 +0100 (0:00:11.697)       0:00:11.701 ******** 
+[0;32mok: [waw][0m
+[0;32mok: [fra][0m
+[0;32mok: [bom][0m
+[0;32mok: [ewr][0m
+[0;32mok: [nrt][0m
+
+TASK [Añadir clave GPG oficial de Docker] **************************************
+jueves 30 octubre 2025  20:52:58 +0100 (0:00:09.850)       0:00:21.552 ******** 
+[0;32mok: [fra][0m
+[0;32mok: [waw][0m
+[0;32mok: [ewr][0m
+[0;32mok: [bom][0m
+[0;32mok: [nrt][0m
+
+TASK [Añadir repositorio Docker] ***********************************************
+jueves 30 octubre 2025  20:53:04 +0100 (0:00:06.545)       0:00:28.097 ******** 
+[0;32mok: [fra][0m
+[0;32mok: [waw][0m
+[0;32mok: [ewr][0m
+[0;32mok: [bom][0m
+[0;32mok: [nrt][0m
+
+TASK [Instalar Docker Engine y CLI] ********************************************
+jueves 30 octubre 2025  20:53:10 +0100 (0:00:06.078)       0:00:34.176 ******** 
+[0;32mok: [waw][0m
+[0;32mok: [fra][0m
+[0;32mok: [ewr][0m
+[0;32mok: [bom][0m
+[0;32mok: [nrt][0m
+
+TASK [Asegurar que el servicio Docker está habilitado y arrancado] *************
+jueves 30 octubre 2025  20:53:21 +0100 (0:00:10.291)       0:00:44.467 ******** 
+[0;32mok: [fra][0m
+[0;32mok: [waw][0m
+[0;32mok: [ewr][0m
+[0;32mok: [bom][0m
+[0;32mok: [nrt][0m
+
+TASK [Añadir al usuario actual al grupo docker (para no usar sudo)] ************
+jueves 30 octubre 2025  20:53:27 +0100 (0:00:06.687)       0:00:51.154 ******** 
+[0;32mok: [fra][0m
+[0;32mok: [waw][0m
+[0;32mok: [ewr][0m
+[0;32mok: [bom][0m
+[0;32mok: [nrt][0m
+
+TASK [Mostrar versión instalada de Docker] *************************************
+jueves 30 octubre 2025  20:53:33 +0100 (0:00:05.476)       0:00:56.631 ******** 
+[0;32mok: [fra][0m
+[0;32mok: [waw][0m
+[0;32mok: [ewr][0m
+[0;32mok: [bom][0m
+[0;32mok: [nrt][0m
+
+TASK [Mostrar versión instalada de Docker Compose] *****************************
+jueves 30 octubre 2025  20:53:38 +0100 (0:00:05.444)       0:01:02.076 ******** 
+[0;32mok: [fra][0m
+[0;32mok: [waw][0m
+[0;32mok: [ewr][0m
+[0;32mok: [bom][0m
+[0;32mok: [nrt][0m
+
+TASK [Debug de versiones] ******************************************************
+jueves 30 octubre 2025  20:53:44 +0100 (0:00:05.500)       0:01:07.576 ******** 
+[0;32mok: [fra] => {[0m
+[0;32m    "msg": [[0m
+[0;32m        "Docker: Docker version 28.5.1, build e180ab8",[0m
+[0;32m        "Docker Compose: Docker Compose version v2.40.3"[0m
+[0;32m    ][0m
+[0;32m}[0m
+[0;32mok: [waw] => {[0m
+[0;32m    "msg": [[0m
+[0;32m        "Docker: Docker version 28.5.1, build e180ab8",[0m
+[0;32m        "Docker Compose: Docker Compose version v2.40.3"[0m
+[0;32m    ][0m
+[0;32m}[0m
+[0;32mok: [ewr] => {[0m
+[0;32m    "msg": [[0m
+[0;32m        "Docker: Docker version 28.5.1, build e180ab8",[0m
+[0;32m        "Docker Compose: Docker Compose version v2.40.3"[0m
+[0;32m    ][0m
+[0;32m}[0m
+[0;32mok: [bom] => {[0m
+[0;32m    "msg": [[0m
+[0;32m        "Docker: Docker version 28.5.1, build e180ab8",[0m
+[0;32m        "Docker Compose: Docker Compose version v2.40.3"[0m
+[0;32m    ][0m
+[0;32m}[0m
+[0;32mok: [nrt] => {[0m
+[0;32m    "msg": [[0m
+[0;32m        "Docker: Docker version 28.5.1, build e180ab8",[0m
+[0;32m        "Docker Compose: Docker Compose version v2.40.3"[0m
+[0;32m    ][0m
+[0;32m}[0m
+
+PLAY RECAP *********************************************************************
+[0;32mbom[0m                        : [0;32mok=10  [0m changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+[0;32mewr[0m                        : [0;32mok=10  [0m changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+[0;32mfra[0m                        : [0;32mok=10  [0m changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+[0;32mnrt[0m                        : [0;32mok=10  [0m changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+[0;32mwaw[0m                        : [0;32mok=10  [0m changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+
+jueves 30 octubre 2025  20:53:44 +0100 (0:00:00.027)       0:01:07.603 ******** 
+=============================================================================== 
+Gathering Facts -------------------------------------------------------- 11.70s
+Instalar Docker Engine y CLI ------------------------------------------- 10.29s
+Asegurar dependencias del sistema --------------------------------------- 9.85s
+Asegurar que el servicio Docker está habilitado y arrancado ------------- 6.69s
+Añadir clave GPG oficial de Docker -------------------------------------- 6.55s
+Añadir repositorio Docker ----------------------------------------------- 6.08s
+Mostrar versión instalada de Docker Compose ----------------------------- 5.50s
+Añadir al usuario actual al grupo docker (para no usar sudo) ------------ 5.48s
+Mostrar versión instalada de Docker ------------------------------------- 5.44s
+Debug de versiones ------------------------------------------------------ 0.03s

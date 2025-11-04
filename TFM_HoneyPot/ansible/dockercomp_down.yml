@@ -1,0 +1,11 @@
+---
+- name: Tirar el docker compose
+  hosts: all
+  become: true
+
+  tasks:
+    - name: Tirar el docker compose
+      become: true
+      ansible.builtin.command:
+        cmd: docker compose down
+        chdir: "/home/ubuntu/"

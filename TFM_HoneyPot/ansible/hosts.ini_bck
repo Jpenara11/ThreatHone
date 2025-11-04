@@ -1,0 +1,18 @@
+#[local]
+#localhost ansible_connection=local
+
+[eu]
+fra ansible_host=95.179.163.64 ansible_user=ubuntu ansible_port=4522 ansible_private_key_file=./SSH_KEYS_TFM.pk
+#waw ansible_host=198.51.100.20 ansible_user=ubuntu ansible_private_key_file=~/.ssh/id_ed25519
+
+#[america]
+#ewr ansible_host=192.0.2.30 ansible_user=ubuntu ansible_private_key_file=~/.ssh/id_ed25519
+#mex ansible_host=203.0.113.40 ansible_user=ubuntu ansible_private_key_file=~/.ssh/id_ed25519
+
+#[asia]
+#nrt ansible_host=198.51.100.50 ansible_user=ubuntu ansible_private_key_file=~/.ssh/id_ed25519
+#icn ansible_host=192.0.2.60   ansible_user=ubuntu ansible_private_key_file=~/.ssh/id_ed25519
+
+#ansible -i hosts.ini eu -m ping       # solo los de Europa
+#ansible -i hosts.ini america -m ping  # solo América
+#ansible -i hosts.ini all -m ping      # todos

@@ -1,0 +1,21 @@
+
+PLAY [Instalar Docker y Docker Compose en VPS] *********************************
+
+TASK [Gathering Facts] *********************************************************
+viernes 31 octubre 2025  10:39:38 +0100 (0:00:00.004)       0:00:00.004 ******* 
+[1;31mfatal: [fra]: UNREACHABLE! => {"changed": false, "msg": "Failed to connect to the host via ssh: ssh: connect to host 45.32.157.188 port 4522: Connection timed out", "unreachable": true}[0m
+[1;31mfatal: [bom]: UNREACHABLE! => {"changed": false, "msg": "Failed to connect to the host via ssh: ssh: connect to host 65.20.69.224 port 4522: Connection timed out", "unreachable": true}[0m
+[1;31mfatal: [ewr]: UNREACHABLE! => {"changed": false, "msg": "Failed to connect to the host via ssh: ssh: connect to host 64.176.194.62 port 4522: Connection timed out", "unreachable": true}[0m
+[1;31mfatal: [waw]: UNREACHABLE! => {"changed": false, "msg": "Failed to connect to the host via ssh: ssh: connect to host 64.176.68.52 port 4522: Connection timed out", "unreachable": true}[0m
+[1;31mfatal: [nrt]: UNREACHABLE! => {"changed": false, "msg": "Failed to connect to the host via ssh: ssh: connect to host 45.63.123.235 port 4522: Connection timed out", "unreachable": true}[0m
+
+PLAY RECAP *********************************************************************
+[0;31mbom[0m                        : ok=0    changed=0    [1;31munreachable=1   [0m failed=0    skipped=0    rescued=0    ignored=0   
+[0;31mewr[0m                        : ok=0    changed=0    [1;31munreachable=1   [0m failed=0    skipped=0    rescued=0    ignored=0   
+[0;31mfra[0m                        : ok=0    changed=0    [1;31munreachable=1   [0m failed=0    skipped=0    rescued=0    ignored=0   
+[0;31mnrt[0m                        : ok=0    changed=0    [1;31munreachable=1   [0m failed=0    skipped=0    rescued=0    ignored=0   
+[0;31mwaw[0m                        : ok=0    changed=0    [1;31munreachable=1   [0m failed=0    skipped=0    rescued=0    ignored=0   
+
+viernes 31 octubre 2025  10:39:48 +0100 (0:00:10.026)       0:00:10.030 ******* 
+=============================================================================== 
+Gathering Facts -------------------------------------------------------- 10.03s

@@ -1,0 +1,14 @@
+services:
+  cowrie:
+    image: cowrie/cowrie:latest
+    restart: always
+    ports:
+      - "22:2222"
+      - "23:2223"
+    env_file:
+      - cowrie.env
+    volumes:
+      - ./session-logs:/cowrie/cowrie-git/var/lib/cowrie/tty/
+      - ./user-files:/cowrie/cowrie-git/var/lib/cowrie/downloads/
+      - ./cowrie/cowrie.json:/cowrie/cowrie-git/var/log/cowrie/cowrie.json
+      - ./cowrie/cowrie.log:/cowrie/cowrie-git/var/log/cowrie/cowrie.log

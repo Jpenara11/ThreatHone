@@ -1,0 +1,45 @@
+
+PLAY [Instalar Docker y Docker Compose en VPS] *********************************
+
+TASK [Gathering Facts] *********************************************************
+jueves 30 octubre 2025  20:24:34 +0100 (0:00:00.003)       0:00:00.003 ******** 
+[1;31mfatal: [fra]: UNREACHABLE! => changed=false [0m
+[1;31m  msg: |-[0m
+[1;31m    Failed to connect to the host via ssh: no such identity: ./SSH_KEYS_TFM.pk: No such file or directory[0m
+[1;31m    ubuntu@95.179.242.105: Permission denied (publickey).[0m
+[1;31m  unreachable: true[0m
+[1;31mfatal: [waw]: UNREACHABLE! => changed=false [0m
+[1;31m  msg: |-[0m
+[1;31m    Failed to connect to the host via ssh: Warning: Permanently added '[64.176.65.133]:4522' (ED25519) to the list of known hosts.[0m
+[1;31m    no such identity: ./SSH_KEYS_TFM.pk: No such file or directory[0m
+[1;31m    ubuntu@64.176.65.133: Permission denied (publickey).[0m
+[1;31m  unreachable: true[0m
+[1;31mfatal: [ewr]: UNREACHABLE! => changed=false [0m
+[1;31m  msg: |-[0m
+[1;31m    Failed to connect to the host via ssh: Warning: Permanently added '[45.77.103.133]:4522' (ED25519) to the list of known hosts.[0m
+[1;31m    no such identity: ./SSH_KEYS_TFM.pk: No such file or directory[0m
+[1;31m    ubuntu@45.77.103.133: Permission denied (publickey).[0m
+[1;31m  unreachable: true[0m
+[1;31mfatal: [bom]: UNREACHABLE! => changed=false [0m
+[1;31m  msg: |-[0m
+[1;31m    Failed to connect to the host via ssh: Warning: Permanently added '[65.20.78.93]:4522' (ED25519) to the list of known hosts.[0m
+[1;31m    no such identity: ./SSH_KEYS_TFM.pk: No such file or directory[0m
+[1;31m    ubuntu@65.20.78.93: Permission denied (publickey).[0m
+[1;31m  unreachable: true[0m
+[1;31mfatal: [nrt]: UNREACHABLE! => changed=false [0m
+[1;31m  msg: |-[0m
+[1;31m    Failed to connect to the host via ssh: Warning: Permanently added '[45.77.9.241]:4522' (ED25519) to the list of known hosts.[0m
+[1;31m    no such identity: ./SSH_KEYS_TFM.pk: No such file or directory[0m
+[1;31m    ubuntu@45.77.9.241: Permission denied (publickey).[0m
+[1;31m  unreachable: true[0m
+
+PLAY RECAP *********************************************************************
+[0;31mbom[0m                        : ok=0    changed=0    [1;31munreachable=1   [0m failed=0    skipped=0    rescued=0    ignored=0   
+[0;31mewr[0m                        : ok=0    changed=0    [1;31munreachable=1   [0m failed=0    skipped=0    rescued=0    ignored=0   
+[0;31mfra[0m                        : ok=0    changed=0    [1;31munreachable=1   [0m failed=0    skipped=0    rescued=0    ignored=0   
+[0;31mnrt[0m                        : ok=0    changed=0    [1;31munreachable=1   [0m failed=0    skipped=0    rescued=0    ignored=0   
+[0;31mwaw[0m                        : ok=0    changed=0    [1;31munreachable=1   [0m failed=0    skipped=0    rescued=0    ignored=0   
+
+jueves 30 octubre 2025  20:24:36 +0100 (0:00:01.883)       0:00:01.886 ******** 
+=============================================================================== 
+Gathering Facts --------------------------------------------------------- 1.88s

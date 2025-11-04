@@ -1,0 +1,26 @@
+# generado por terraform
+
+[eu]
+%{ for name, h in eu ~}
+${name} ansible_host=${h.ansible_host} ansible_user=${h.ansible_user} ansible_port=${h.ansible_port} ansible_private_key_file=${h.ansible_private_key_file}
+%{ endfor ~}
+
+[america]
+%{ for name, h in america ~}
+${name} ansible_host=${h.ansible_host} ansible_user=${h.ansible_user} ansible_port=${h.ansible_port} ansible_private_key_file=${h.ansible_private_key_file}
+%{ endfor ~}
+
+[asia]
+%{ for name, h in asia ~}
+${name} ansible_host=${h.ansible_host} ansible_user=${h.ansible_user} ansible_port=${h.ansible_port} ansible_private_key_file=${h.ansible_private_key_file}
+%{ endfor ~}
+
+[oceania]
+%{ for name, h in oceania ~}
+${name} ansible_host=${h.ansible_host} ansible_user=${h.ansible_user} ansible_port=${h.ansible_port} ansible_private_key_file=${h.ansible_private_key_file}
+%{ endfor ~}
+
+[africa]
+%{ for name, h in africa ~}
+${name} ansible_host=${h.ansible_host} ansible_user=${h.ansible_user} ansible_port=${h.ansible_port} ansible_private_key_file=${h.ansible_private_key_file}
+%{ endfor ~}

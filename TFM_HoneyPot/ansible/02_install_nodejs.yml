@@ -1,0 +1,77 @@
+---
+- name: Setup Node.js 20 and Supabase client
+  hosts: all
+  become: yes
+
+  tasks:
+    - name: Ensure curl is installed
+      apt:
+        name: curl
+        state: present
+        update_cache: yes
+
+    - name: Add NodeSource GPG key
+      ansible.builtin.apt_key:
+        url: https://deb.nodesource.com/gpgkey/nodesource-repo.gpg.key
+        state: present
+
+    - name: Add NodeSource Node.js 20 repo
+      ansible.builtin.apt_repository:
+        repo: "deb https://deb.nodesource.com/node_20.x nodistro main"
+        state: present
+        filename: nodesource
+
+    - name: Install Node.js 20 and npm
+      apt:
+        name: nodejs
+        state: present
+        update_cache: yes
+
+    - name: Check Node version
+      command: node -v
+      register: node_version
+    - debug:
+        msg: "Node version installed: {{ node_version.stdout }}"
+
+    - name: Check npm version
+      command: npm -v
+      register: npm_version
+    - debug:
+        msg: "NPM version installed: {{ npm_version.stdout }}"
+        
+    - name: Install supabase-js globally
+      npm:
+        name: "@supabase/supabase-js"
+        global: yes
+        state: present
+
+    - name: Create archive of local node_js directory
+      delegate_to: localhost
+      run_once: true
+      become: false
+      ansible.builtin.archive:
+        path: ./node_js
+        dest: ./node_js.tar.gz
+        format: gz
+
+    - name: Upload node_js.tar.gz to remote
+      copy:
+        src: ./node_js.tar.gz
+        dest: /home/ubuntu/node_js.tar.gz
+        owner: ubuntu
+        group: ubuntu
+        mode: '0644'
+
+    - name: Extract node_js.tar.gz on remote
+      unarchive:
+        src: /home/ubuntu/node_js.tar.gz
+        dest: /home/ubuntu/
+        remote_src: yes
+        owner: ubuntu
+        group: ubuntu
+        mode: '0755'
+
+    - name: Remove uploaded archive from remote
+      file:
+        path: /home/ubuntu/node_js.tar.gz
+        state: absent

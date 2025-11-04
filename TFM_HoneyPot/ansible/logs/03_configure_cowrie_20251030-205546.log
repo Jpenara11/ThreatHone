@@ -1,0 +1,153 @@
+
+PLAY [Preparar workspace de Cowrie en $HOME de ubuntu y copiar compose/env] ****
+
+TASK [Gathering Facts] *********************************************************
+jueves 30 octubre 2025  20:55:46 +0100 (0:00:00.003)       0:00:00.003 ******** 
+[1;35m[WARNING]: Platform linux on host fra is using the discovered Python[0m
+[1;35minterpreter at /usr/bin/python3.12, but future installation of another Python[0m
+[1;35minterpreter could change the meaning of that path. See[0m
+[1;35mhttps://docs.ansible.com/ansible-[0m
+[1;35mcore/2.17/reference_appendices/interpreter_discovery.html for more information.[0m
+[1;35m[WARNING]: Platform linux on host waw is using the discovered Python[0m
+[1;35minterpreter at /usr/bin/python3.12, but future installation of another Python[0m
+[1;35minterpreter could change the meaning of that path. See[0m
+[1;35mhttps://docs.ansible.com/ansible-[0m
+[1;35mcore/2.17/reference_appendices/interpreter_discovery.html for more information.[0m
+[1;35m[WARNING]: Platform linux on host ewr is using the discovered Python[0m
+[1;35minterpreter at /usr/bin/python3.12, but future installation of another Python[0m
+[1;35minterpreter could change the meaning of that path. See[0m
+[1;35mhttps://docs.ansible.com/ansible-[0m
+[1;35mcore/2.17/reference_appendices/interpreter_discovery.html for more information.[0m
+[1;35m[WARNING]: Platform linux on host bom is using the discovered Python[0m
+[1;35minterpreter at /usr/bin/python3.12, but future installation of another Python[0m
+[1;35minterpreter could change the meaning of that path. See[0m
+[1;35mhttps://docs.ansible.com/ansible-[0m
+[1;35mcore/2.17/reference_appendices/interpreter_discovery.html for more information.[0m
+[1;35m[WARNING]: Platform linux on host nrt is using the discovered Python[0m
+[1;35minterpreter at /usr/bin/python3.12, but future installation of another Python[0m
+[1;35minterpreter could change the meaning of that path. See[0m
+[1;35mhttps://docs.ansible.com/ansible-[0m
+[1;35mcore/2.17/reference_appendices/interpreter_discovery.html for more information.[0m
+[0;32mok: [fra][0m
+[0;32mok: [waw][0m
+[0;32mok: [ewr][0m
+[0;32mok: [bom][0m
+[0;32mok: [nrt][0m
+
+TASK [Asegurar que el home detectado es correcto (debug)] **********************
+jueves 30 octubre 2025  20:55:54 +0100 (0:00:08.032)       0:00:08.036 ******** 
+[0;32mok: [fra] => {[0m
+[0;32m    "msg": "Usando home remoto: /home/ubuntu/"[0m
+[0;32m}[0m
+[0;32mok: [waw] => {[0m
+[0;32m    "msg": "Usando home remoto: /home/ubuntu/"[0m
+[0;32m}[0m
+[0;32mok: [ewr] => {[0m
+[0;32m    "msg": "Usando home remoto: /home/ubuntu/"[0m
+[0;32m}[0m
+[0;32mok: [bom] => {[0m
+[0;32m    "msg": "Usando home remoto: /home/ubuntu/"[0m
+[0;32m}[0m
+[0;32mok: [nrt] => {[0m
+[0;32m    "msg": "Usando home remoto: /home/ubuntu/"[0m
+[0;32m}[0m
+
+TASK [Crear directorios requeridos] ********************************************
+jueves 30 octubre 2025  20:55:54 +0100 (0:00:00.024)       0:00:08.061 ******** 
+[0;33mchanged: [fra] => (item=/home/ubuntu/session-logs)[0m
+[0;33mchanged: [waw] => (item=/home/ubuntu/session-logs)[0m
+[0;33mchanged: [fra] => (item=/home/ubuntu/user-files)[0m
+[0;33mchanged: [ewr] => (item=/home/ubuntu/session-logs)[0m
+[0;33mchanged: [waw] => (item=/home/ubuntu/user-files)[0m
+[0;33mchanged: [bom] => (item=/home/ubuntu/session-logs)[0m
+[0;33mchanged: [fra] => (item=/home/ubuntu/cowrie)[0m
+[0;33mchanged: [waw] => (item=/home/ubuntu/cowrie)[0m
+[0;33mchanged: [ewr] => (item=/home/ubuntu/user-files)[0m
+[0;33mchanged: [nrt] => (item=/home/ubuntu/session-logs)[0m
+[0;33mchanged: [bom] => (item=/home/ubuntu/user-files)[0m
+[0;33mchanged: [ewr] => (item=/home/ubuntu/cowrie)[0m
+[0;33mchanged: [bom] => (item=/home/ubuntu/cowrie)[0m
+[0;33mchanged: [nrt] => (item=/home/ubuntu/user-files)[0m
+[0;33mchanged: [nrt] => (item=/home/ubuntu/cowrie)[0m
+
+TASK [Crear/asegurar ficheros cowrie.json y cowrie.log] ************************
+jueves 30 octubre 2025  20:56:11 +0100 (0:00:17.034)       0:00:25.096 ******** 
+[0;33mchanged: [fra] => (item=/home/ubuntu/cowrie/cowrie.json)[0m
+[0;33mchanged: [waw] => (item=/home/ubuntu/cowrie/cowrie.json)[0m
+[0;33mchanged: [fra] => (item=/home/ubuntu/cowrie/cowrie.log)[0m
+[0;33mchanged: [ewr] => (item=/home/ubuntu/cowrie/cowrie.json)[0m
+[0;33mchanged: [waw] => (item=/home/ubuntu/cowrie/cowrie.log)[0m
+[0;33mchanged: [bom] => (item=/home/ubuntu/cowrie/cowrie.json)[0m
+[0;33mchanged: [ewr] => (item=/home/ubuntu/cowrie/cowrie.log)[0m
+[0;33mchanged: [nrt] => (item=/home/ubuntu/cowrie/cowrie.json)[0m
+[0;33mchanged: [bom] => (item=/home/ubuntu/cowrie/cowrie.log)[0m
+[0;33mchanged: [nrt] => (item=/home/ubuntu/cowrie/cowrie.log)[0m
+
+TASK [Copiar docker-compose.yml al home de ubuntu] *****************************
+jueves 30 octubre 2025  20:56:23 +0100 (0:00:11.304)       0:00:36.400 ******** 
+[0;33mchanged: [fra][0m
+[0;33mchanged: [waw][0m
+[0;33mchanged: [ewr][0m
+[0;33mchanged: [bom][0m
+[0;33mchanged: [nrt][0m
+
+TASK [Copiar cowrie.env al home de ubuntu] *************************************
+jueves 30 octubre 2025  20:56:35 +0100 (0:00:12.502)       0:00:48.903 ******** 
+[0;33mchanged: [fra][0m
+[0;33mchanged: [waw][0m
+[0;33mchanged: [ewr][0m
+[0;33mchanged: [bom][0m
+[0;33mchanged: [nrt][0m
+
+TASK [Copiar fix_dst_ip.sh al home de ubuntu] **********************************
+jueves 30 octubre 2025  20:56:48 +0100 (0:00:12.473)       0:01:01.376 ******** 
+[0;33mchanged: [fra][0m
+[0;33mchanged: [waw][0m
+[0;33mchanged: [ewr][0m
+[0;33mchanged: [bom][0m
+[0;33mchanged: [nrt][0m
+
+TASK [Aplicar permisos 0777 recursivos a los directorios solicitados] **********
+jueves 30 octubre 2025  20:57:00 +0100 (0:00:12.519)       0:01:13.895 ******** 
+[0;33mchanged: [fra] => (item=/home/ubuntu/session-logs)[0m
+[0;33mchanged: [waw] => (item=/home/ubuntu/session-logs)[0m
+[0;33mchanged: [fra] => (item=/home/ubuntu/user-files)[0m
+[0;33mchanged: [ewr] => (item=/home/ubuntu/session-logs)[0m
+[0;33mchanged: [waw] => (item=/home/ubuntu/user-files)[0m
+[0;33mchanged: [bom] => (item=/home/ubuntu/session-logs)[0m
+[0;33mchanged: [fra] => (item=/home/ubuntu/cowrie)[0m
+[0;33mchanged: [waw] => (item=/home/ubuntu/cowrie)[0m
+[0;33mchanged: [ewr] => (item=/home/ubuntu/user-files)[0m
+[0;33mchanged: [nrt] => (item=/home/ubuntu/session-logs)[0m
+[0;33mchanged: [bom] => (item=/home/ubuntu/user-files)[0m
+[0;33mchanged: [ewr] => (item=/home/ubuntu/cowrie)[0m
+[0;33mchanged: [bom] => (item=/home/ubuntu/cowrie)[0m
+[0;33mchanged: [nrt] => (item=/home/ubuntu/user-files)[0m
+[0;33mchanged: [nrt] => (item=/home/ubuntu/cowrie)[0m
+
+TASK [Levantar docker compose] *************************************************
+jueves 30 octubre 2025  20:57:17 +0100 (0:00:17.004)       0:01:30.900 ******** 
+[0;33mchanged: [waw][0m
+[0;33mchanged: [ewr][0m
+[0;33mchanged: [fra][0m
+[0;33mchanged: [nrt][0m
+[0;33mchanged: [bom][0m
+
+PLAY RECAP *********************************************************************
+[0;33mbom[0m                        : [0;32mok=9   [0m [0;33mchanged=7   [0m unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+[0;33mewr[0m                        : [0;32mok=9   [0m [0;33mchanged=7   [0m unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+[0;33mfra[0m                        : [0;32mok=9   [0m [0;33mchanged=7   [0m unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+[0;33mnrt[0m                        : [0;32mok=9   [0m [0;33mchanged=7   [0m unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+[0;33mwaw[0m                        : [0;32mok=9   [0m [0;33mchanged=7   [0m unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+
+jueves 30 octubre 2025  20:57:49 +0100 (0:00:31.822)       0:02:02.722 ******** 
+=============================================================================== 
+Levantar docker compose ------------------------------------------------ 31.82s
+Crear directorios requeridos ------------------------------------------- 17.03s
+Aplicar permisos 0777 recursivos a los directorios solicitados --------- 17.00s
+Copiar fix_dst_ip.sh al home de ubuntu --------------------------------- 12.52s
+Copiar docker-compose.yml al home de ubuntu ---------------------------- 12.50s
+Copiar cowrie.env al home de ubuntu ------------------------------------ 12.47s
+Crear/asegurar ficheros cowrie.json y cowrie.log ----------------------- 11.30s
+Gathering Facts --------------------------------------------------------- 8.03s
+Asegurar que el home detectado es correcto (debug) ---------------------- 0.02s

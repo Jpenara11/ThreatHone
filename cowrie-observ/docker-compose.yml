@@ -1,0 +1,45 @@
+services:
+  victorialogs:
+    image: victoriametrics/victoria-logs:v1.24.0-victorialogs
+    container_name: victorialogs
+    restart: unless-stopped
+    ports:
+      - "9428:9428"
+    command:
+      - '--retentionPeriod=30d'
+    volumes:
+      - vlog-data:/var/lib/victorialogs
+
+  promtail:
+    image: grafana/promtail:latest
+    container_name: promtail
+    restart: unless-stopped
+    depends_on: [victorialogs]
+    ports:
+      - "9080:9080"
+    volumes:
+      - /home/jdelapena_ubuntu/json_descargados/:/var/log/cowrie:ro
+      - ./promtail.yml:/etc/promtail/promtail.yaml:ro
+      - ./promtail-data:/var/promtail
+      - /home/jdelapena_ubuntu/geoIP/:/usr/share/GeoIP:ro
+    command:
+      - --config.file=/etc/promtail/promtail.yaml
+      - --config.expand-env=true
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: grafana
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_USER=admin
+      - GF_SECURITY_ADMIN_PASSWORD=admin123
+      - GF_INSTALL_PLUGINS=victoriametrics-logs-datasource
+    volumes:
+      - grafana-data:/var/lib/grafana
+      - ./grafana/provisioning/datasources:/etc/grafana/provisioning/datasources
+
+volumes:
+  vlog-data:
+  grafana-data:

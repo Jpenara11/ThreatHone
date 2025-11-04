@@ -1,0 +1,179 @@
+
+PLAY [Setup Node.js 20 and Supabase client] ************************************
+
+TASK [Gathering Facts] *********************************************************
+jueves 30 octubre 2025  20:53:44 +0100 (0:00:00.002)       0:00:00.002 ******** 
+[1;35m[WARNING]: Platform linux on host fra is using the discovered Python[0m
+[1;35minterpreter at /usr/bin/python3.12, but future installation of another Python[0m
+[1;35minterpreter could change the meaning of that path. See[0m
+[1;35mhttps://docs.ansible.com/ansible-[0m
+[1;35mcore/2.17/reference_appendices/interpreter_discovery.html for more information.[0m
+[1;35m[WARNING]: Platform linux on host waw is using the discovered Python[0m
+[1;35minterpreter at /usr/bin/python3.12, but future installation of another Python[0m
+[1;35minterpreter could change the meaning of that path. See[0m
+[1;35mhttps://docs.ansible.com/ansible-[0m
+[1;35mcore/2.17/reference_appendices/interpreter_discovery.html for more information.[0m
+[1;35m[WARNING]: Platform linux on host ewr is using the discovered Python[0m
+[1;35minterpreter at /usr/bin/python3.12, but future installation of another Python[0m
+[1;35minterpreter could change the meaning of that path. See[0m
+[1;35mhttps://docs.ansible.com/ansible-[0m
+[1;35mcore/2.17/reference_appendices/interpreter_discovery.html for more information.[0m
+[1;35m[WARNING]: Platform linux on host bom is using the discovered Python[0m
+[1;35minterpreter at /usr/bin/python3.12, but future installation of another Python[0m
+[1;35minterpreter could change the meaning of that path. See[0m
+[1;35mhttps://docs.ansible.com/ansible-[0m
+[1;35mcore/2.17/reference_appendices/interpreter_discovery.html for more information.[0m
+[1;35m[WARNING]: Platform linux on host nrt is using the discovered Python[0m
+[1;35minterpreter at /usr/bin/python3.12, but future installation of another Python[0m
+[1;35minterpreter could change the meaning of that path. See[0m
+[1;35mhttps://docs.ansible.com/ansible-[0m
+[1;35mcore/2.17/reference_appendices/interpreter_discovery.html for more information.[0m
+[0;32mok: [fra][0m
+[0;32mok: [waw][0m
+[0;32mok: [ewr][0m
+[0;32mok: [bom][0m
+[0;32mok: [nrt][0m
+
+TASK [Ensure curl is installed] ************************************************
+jueves 30 octubre 2025  20:53:52 +0100 (0:00:07.955)       0:00:07.958 ******** 
+[0;32mok: [waw][0m
+[0;32mok: [fra][0m
+[0;32mok: [bom][0m
+[0;32mok: [ewr][0m
+[0;32mok: [nrt][0m
+
+TASK [Add NodeSource GPG key] **************************************************
+jueves 30 octubre 2025  20:54:02 +0100 (0:00:09.921)       0:00:17.880 ******** 
+[0;33mchanged: [waw][0m
+[0;33mchanged: [fra][0m
+[0;33mchanged: [ewr][0m
+[0;33mchanged: [bom][0m
+[0;33mchanged: [nrt][0m
+
+TASK [Add NodeSource Node.js 20 repo] ******************************************
+jueves 30 octubre 2025  20:54:09 +0100 (0:00:07.004)       0:00:24.884 ******** 
+[0;33mchanged: [waw][0m
+[0;33mchanged: [bom][0m
+[0;33mchanged: [fra][0m
+[0;33mchanged: [ewr][0m
+[0;33mchanged: [nrt][0m
+
+TASK [Install Node.js 20 and npm] **********************************************
+jueves 30 octubre 2025  20:54:29 +0100 (0:00:20.500)       0:00:45.385 ******** 
+[0;33mchanged: [waw][0m
+[0;33mchanged: [bom][0m
+[0;33mchanged: [ewr][0m
+[0;33mchanged: [fra][0m
+[0;33mchanged: [nrt][0m
+
+TASK [Check Node version] ******************************************************
+jueves 30 octubre 2025  20:54:52 +0100 (0:00:23.069)       0:01:08.454 ******** 
+[0;33mchanged: [fra][0m
+[0;33mchanged: [waw][0m
+[0;33mchanged: [ewr][0m
+[0;33mchanged: [bom][0m
+[0;33mchanged: [nrt][0m
+
+TASK [debug] *******************************************************************
+jueves 30 octubre 2025  20:54:58 +0100 (0:00:05.918)       0:01:14.373 ******** 
+[0;32mok: [fra] => {[0m
+[0;32m    "msg": "Node version installed: v20.19.5"[0m
+[0;32m}[0m
+[0;32mok: [waw] => {[0m
+[0;32m    "msg": "Node version installed: v20.19.5"[0m
+[0;32m}[0m
+[0;32mok: [ewr] => {[0m
+[0;32m    "msg": "Node version installed: v20.19.5"[0m
+[0;32m}[0m
+[0;32mok: [bom] => {[0m
+[0;32m    "msg": "Node version installed: v20.19.5"[0m
+[0;32m}[0m
+[0;32mok: [nrt] => {[0m
+[0;32m    "msg": "Node version installed: v20.19.5"[0m
+[0;32m}[0m
+
+TASK [Check npm version] *******************************************************
+jueves 30 octubre 2025  20:54:58 +0100 (0:00:00.024)       0:01:14.397 ******** 
+[0;33mchanged: [fra][0m
+[0;33mchanged: [waw][0m
+[0;33mchanged: [bom][0m
+[0;33mchanged: [ewr][0m
+[0;33mchanged: [nrt][0m
+
+TASK [debug] *******************************************************************
+jueves 30 octubre 2025  20:55:04 +0100 (0:00:05.831)       0:01:20.228 ******** 
+[0;32mok: [fra] => {[0m
+[0;32m    "msg": "NPM version installed: 10.8.2"[0m
+[0;32m}[0m
+[0;32mok: [waw] => {[0m
+[0;32m    "msg": "NPM version installed: 10.8.2"[0m
+[0;32m}[0m
+[0;32mok: [ewr] => {[0m
+[0;32m    "msg": "NPM version installed: 10.8.2"[0m
+[0;32m}[0m
+[0;32mok: [bom] => {[0m
+[0;32m    "msg": "NPM version installed: 10.8.2"[0m
+[0;32m}[0m
+[0;32mok: [nrt] => {[0m
+[0;32m    "msg": "NPM version installed: 10.8.2"[0m
+[0;32m}[0m
+
+TASK [Install supabase-js globally] ********************************************
+jueves 30 octubre 2025  20:55:04 +0100 (0:00:00.027)       0:01:20.255 ******** 
+[0;33mchanged: [waw][0m
+[0;33mchanged: [fra][0m
+[0;33mchanged: [ewr][0m
+[0;33mchanged: [bom][0m
+[0;33mchanged: [nrt][0m
+
+TASK [Create archive of local node_js directory] *******************************
+jueves 30 octubre 2025  20:55:16 +0100 (0:00:11.656)       0:01:31.912 ******** 
+[0;32mok: [fra -> localhost][0m
+
+TASK [Upload node_js.tar.gz to remote] *****************************************
+jueves 30 octubre 2025  20:55:16 +0100 (0:00:00.539)       0:01:32.451 ******** 
+[0;33mchanged: [fra][0m
+[0;33mchanged: [waw][0m
+[0;33mchanged: [ewr][0m
+[0;33mchanged: [bom][0m
+[0;33mchanged: [nrt][0m
+
+TASK [Extract node_js.tar.gz on remote] ****************************************
+jueves 30 octubre 2025  20:55:31 +0100 (0:00:14.043)       0:01:46.495 ******** 
+[0;33mchanged: [waw][0m
+[0;33mchanged: [fra][0m
+[0;33mchanged: [ewr][0m
+[0;33mchanged: [bom][0m
+[0;33mchanged: [nrt][0m
+
+TASK [Remove uploaded archive from remote] *************************************
+jueves 30 octubre 2025  20:55:40 +0100 (0:00:09.732)       0:01:56.227 ******** 
+[0;33mchanged: [fra][0m
+[0;33mchanged: [waw][0m
+[0;33mchanged: [ewr][0m
+[0;33mchanged: [bom][0m
+[0;33mchanged: [nrt][0m
+
+PLAY RECAP *********************************************************************
+[0;33mbom[0m                        : [0;32mok=13  [0m [0;33mchanged=9   [0m unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+[0;33mewr[0m                        : [0;32mok=13  [0m [0;33mchanged=9   [0m unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+[0;33mfra[0m                        : [0;32mok=14  [0m [0;33mchanged=9   [0m unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+[0;33mnrt[0m                        : [0;32mok=13  [0m [0;33mchanged=9   [0m unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+[0;33mwaw[0m                        : [0;32mok=13  [0m [0;33mchanged=9   [0m unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+
+jueves 30 octubre 2025  20:55:46 +0100 (0:00:05.697)       0:02:01.925 ******** 
+=============================================================================== 
+Install Node.js 20 and npm --------------------------------------------- 23.07s
+Add NodeSource Node.js 20 repo ----------------------------------------- 20.50s
+Upload node_js.tar.gz to remote ---------------------------------------- 14.04s
+Install supabase-js globally ------------------------------------------- 11.66s
+Ensure curl is installed ------------------------------------------------ 9.92s
+Extract node_js.tar.gz on remote ---------------------------------------- 9.73s
+Gathering Facts --------------------------------------------------------- 7.96s
+Add NodeSource GPG key -------------------------------------------------- 7.00s
+Check Node version ------------------------------------------------------ 5.92s
+Check npm version ------------------------------------------------------- 5.83s
+Remove uploaded archive from remote ------------------------------------- 5.70s
+Create archive of local node_js directory ------------------------------- 0.54s
+debug ------------------------------------------------------------------- 0.03s
+debug ------------------------------------------------------------------- 0.02s

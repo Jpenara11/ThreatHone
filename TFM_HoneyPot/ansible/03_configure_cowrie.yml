@@ -1,0 +1,86 @@
+---
+- name: Preparar workspace de Cowrie en $HOME de ubuntu y copiar compose/env
+  hosts: all
+  become: true
+
+  vars:
+    # Rutas locales (en tu máquina)
+    local_compose: ./docker-compose.yml
+    local_env: ./cowrie.env
+    local_fix_dstIp_script: ./fix_dst_ip.sh
+
+    # Home remoto (preferimos lo que reporte el host)
+    home_dir: "{{ ansible_env.HOME | default('/home/ubuntu') }}"
+
+    # Rutas remotas
+    remote_compose: "/home/ubuntu/docker-compose.yml"
+    remote_env: "/home/ubuntu/cowrie.env"
+    remote_fix_dstIp_script: "/home/ubuntu/fix_dst_ip.sh"
+    dirs_to_create:
+      - "/home/ubuntu/session-logs"
+      - "/home/ubuntu/user-files"
+      - "/home/ubuntu/cowrie"
+    files_to_touch:
+      - "/home/ubuntu/cowrie/cowrie.json"
+      - "/home/ubuntu/cowrie/cowrie.log"
+
+  tasks:
+    - name: Asegurar que el home detectado es correcto (debug)
+      ansible.builtin.debug:
+        msg: "Usando home remoto: /home/ubuntu/"
+
+    - name: Crear directorios requeridos
+      ansible.builtin.file:
+        path: "{{ item }}"
+        state: directory
+        owner: ubuntu
+        group: ubuntu
+        mode: "0755"
+      loop: "{{ dirs_to_create }}"
+
+    - name: Crear/asegurar ficheros cowrie.json y cowrie.log
+      ansible.builtin.file:
+        path: "{{ item }}"
+        state: touch
+        owner: ubuntu
+        group: ubuntu
+        mode: "0644"
+      loop: "{{ files_to_touch }}"
+
+    - name: Copiar docker-compose.yml al home de ubuntu
+      ansible.builtin.copy:
+        src: "{{ local_compose }}"
+        dest: "{{ remote_compose }}"
+        owner: ubuntu
+        group: ubuntu
+        mode: "0644"
+
+    - name: Copiar cowrie.env al home de ubuntu
+      ansible.builtin.copy:
+        src: "{{ local_env }}"
+        dest: "{{ remote_env }}"
+        owner: ubuntu
+        group: ubuntu
+        mode: "0640"
+        
+    - name: Copiar fix_dst_ip.sh al home de ubuntu
+      ansible.builtin.copy:
+        src: "{{ local_fix_dstIp_script }}"
+        dest: "{{ local_fix_dstIp_script }}"
+        owner: ubuntu
+        group: ubuntu
+        mode: "0777"
+
+    - name: Aplicar permisos 0777 recursivos a los directorios solicitados
+      ansible.builtin.file:
+        path: "{{ item }}"
+        state: directory
+        recurse: true
+        mode: "0777"
+      loop: "{{ dirs_to_create }}"
+
+    - name: Levantar docker compose
+      become: true
+      ansible.builtin.command:
+        cmd: docker compose up -d
+        chdir: "/home/ubuntu/"

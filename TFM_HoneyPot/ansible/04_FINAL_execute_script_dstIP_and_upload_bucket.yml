@@ -1,0 +1,33 @@
+---
+- name: Ejecutar fix_dst_ip.sh y subir logs al bucket
+  hosts: all
+  become: true
+  vars:
+    workdir: /home/ubuntu
+
+  tasks:
+
+    - name: Asegurar permisos de ejecución en fix_dst_ip.sh
+      ansible.builtin.file:
+        path: "{{ workdir }}/fix_dst_ip.sh"
+        mode: '0755'
+
+    - name: Ejecutar el script fix_dst_ip.sh
+      ansible.builtin.command: bash fix_dst_ip.sh
+      args:
+        chdir: "{{ workdir }}"
+      register: fix_output
+
+    - name: Mostrar salida del script de corrección
+      ansible.builtin.debug:
+        var: fix_output.stdout
+
+    - name: Ejecutar el script Node.js bucket_upload.mjs
+      ansible.builtin.command: node node_js/bucket_upload.mjs
+      args:
+        chdir: "{{ workdir }}"
+      register: upload_output
+
+    - name: Mostrar salida del bucket_upload
+      ansible.builtin.debug:
+        var: upload_output.stdout
